@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Наши итоги 2026 года ❤️</title>
+  <style>
+    @import url('https://googleapis.com');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #0d0d12;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Крупное круглое фото по центру на 1 слайде */
+    .hero-photo {
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.4);
+      margin: 8px auto 18px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    /* Крупные фото по центру на остальных слайдах */
+    .center-photo {
+      width: 210px;
+      height: 210px;
+      border-radius: 24px;
+      object-fit: cover;
+      border: 4px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      margin: 8px auto 16px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    /* Крупное фото Polaroid по центру на финальном слайде */
+    .final-photo-card {
+      background: #ffffff;
+      padding: 10px 10px 28px 10px;
+      border-radius: 16px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+      transform: rotate(-2deg);
+      margin: 10px auto 18px;
+      width: 240px;
+      flex-shrink: 0;
+    }
+    .final-photo-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .stories-container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      max-width: 450px;
+      max-height: 850px;
+      background: #161622;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    @media (min-width: 500px) {
+      .stories-container {
+        height: 92vh;
+        border-radius: 28px;
+      }
+    }
+
+    .progress-bars {
+      position: absolute;
+      top: 16px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      gap: 6px;
+      z-index: 20;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #ffffff;
+      transition: width 0.2s ease;
+    }
+
+    .progress-bar.completed .progress-fill {
+      width: 100%;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 46px 26px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow-y: auto;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.96);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    .bg-1 { background: linear-gradient(135deg, #ff4b72 0%, #8f2d56 100%); }
+    .bg-2 { background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%); }
+    .bg-3 { background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%); }
+    .bg-4 { background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%); }
+    .bg-5 { background: linear-gradient(135deg, #f83600 0%, #f9d423 100%); }
+    .bg-6 { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+    .bg-7 { background: linear-gradient(135deg, #2b1055 0%, #7597de 100%); }
+    .bg-8 { background: linear-gradient(135deg, #e52d27 0%, #b31217 100%); }
+    .bg-9 { background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%); }
+    .bg-10 { background: linear-gradient(135deg, #fc466b 0%, #3f5efb 100%); }
+
+    .tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 14px;
+      align-self: flex-start;
+    }
+
+    h1 {
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 14px;
+    }
+
+    .big-number {
+      font-size: 52px;
+      font-weight: 900;
+      line-height: 1;
+      margin: 10px 0;
+      text-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .author-row {
+      margin-bottom: 12px;
+    }
+    .author-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+    .bar-bg {
+      width: 100%;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .bar-fill-yana {
+      height: 100%;
+      width: 51.3%;
+      background: #ffd166;
+      border-radius: 10px;
+    }
+    .bar-fill-eduard {
+      height: 100%;
+      width: 48.7%;
+      background: #06d6a0;
+      border-radius: 10px;
+    }
+
+    .words-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .word-box {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+    }
+    .word-box .count {
+      font-size: 26px;
+      font-weight: 900;
+      display: block;
+    }
+    .word-box .label {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .emoji-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .emoji-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 10px 16px;
+      border-radius: 16px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .emoji-icon {
+      font-size: 24px;
+      margin-right: 10px;
+    }
+
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      height: 130px;
+      gap: 4px;
+      padding-top: 20px;
+    }
+    .chart-col {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.35);
+      border-radius: 4px 4px 0 0;
+      transition: height 0.6s ease;
+    }
+    .chart-col.peak {
+      background: #ffd166;
+      box-shadow: 0 0 15px rgba(255, 209, 102, 0.8);
+    }
+    .chart-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      opacity: 0.8;
+      margin-top: 6px;
+    }
+
+    .nav-zone {
+      position: absolute;
+      top: 40px;
+      bottom: 0;
+      z-index: 15;
+      cursor: pointer;
+    }
+    .nav-prev { left: 0; width: 35%; }
+    .nav-next { right: 0; width: 65%; }
+
+    .btn-heart {
+      position: relative;
+      z-index: 25;
+      background: #ffffff;
+      color: #b31217;
+      border: none;
+      padding: 16px 28px;
+      border-radius: 30px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      margin-top: 10px;
+      transition: transform 0.15s ease;
+      align-self: center;
+    }
+    .btn-heart:active {
+      transform: scale(0.94);
+    }
+
+    .floating-heart {
+      position: absolute;
+      font-size: 28px;
+      pointer-events: none;
+      animation: floatUp 1.8s ease-out forwards;
+      z-index: 30;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-350px) scale(1.6) rotate(20deg); opacity: 0; }
+    }
+  </style>
+
+</head>
+<body>
+
+<div class="stories-container" id="app">
+  <div class="progress-bars" id="progress-bars"></div>
+  <div class="nav-zone nav-prev" id="btn-prev"></div>
+  <div class="nav-zone nav-next" id="btn-next"></div>
+
+  <!-- Слайд 1 (Фото 1) -->
+  <div class="slide bg-1 active">
+    <span class="tag">Telegram Wrapped • 2026</span>
+    <img src="photo1.jpg" alt="Мы" class="hero-photo">
+    <h1>Яночка 🥰🥰 &amp; Eduard</h1>
+    <p>Этот год пролетел незаметно, но каждый наш день остался в тысячах сообщений.</p>
+    <p>Давай вспомним, каким был наш 2026-й в цифрах, словах и эмоциях ✨</p>
+    <div style="margin-top: auto; font-size: 12px; opacity: 0.75;">Нажимай на правую часть экрана или стрелку →</div>
+  </div>
+
+  <!-- Слайд 2 (Фото 2) -->
+  <div class="slide bg-2">
+    <span class="tag">Масштаб любви</span>
+    <img src="photo2.jpg" alt="Фото 2" class="center-photo">
+    <h2>За этот год мы отправили</h2>
+    <div class="big-number">49 510</div>
+    <p style="font-size: 17px; font-weight: 700;">сообщений друг другу!</p>
+    <div class="card" style="margin-bottom: 0;">
+      <p style="margin-bottom: 4px; font-size: 13px;">📖 Это <b>147 504 слова</b> и <b>828 373 символа</b>.</p>
+      <p style="margin-bottom: 0; font-size: 12px; opacity: 0.85;">Если распечатать переписку, получится книга на <b>460 страниц</b>!</p>
+    </div>
+  </div>
+
+  <!-- Слайд 3 (Фото 3) -->
+  <div class="slide bg-3">
+    <span class="tag">Кто главный болтун?</span>
+    <img src="photo3.jpg" alt="Фото 3" class="center-photo">
+    <h2>Почти идеальная ничья!</h2>
+    <p style="font-size: 13px;">В наших диалогах полная гармония — пишем почти поровну:</p>
+    <div class="card">
+      <div class="author-row">
+        <div class="author-header">
+          <span>Яночка🥰🥰</span>
+          <span>51.3% (25 388)</span>
+        </div>
+        <div class="bar-bg"><div class="bar-fill-yana"></div></div>
+      </div>
+      <div class="author-row" style="margin-bottom: 0;">
+        <div class="author-header">
+          <span>Eduard Unanov</span>
+          <span>48.7% (24 122)</span>
+        </div>
+        <div class="bar-bg"><div class="bar-fill-eduard"></div></div>
+      </div>
+    </div>
+    <p style="font-size: 13px; margin-bottom: 0;">Разница всего в 1 266 сообщений за целый год!</p>
+  </div>
+
+  <!-- Слайд 4 (Фото 4) -->
+  <div class="slide bg-4">
+    <span class="tag">Словарь теплоты</span>
+    <img src="photo4.jpg" alt="Фото 4" class="center-photo">
+    <h2>Главные слова года</h2>
+    <div class="words-grid">
+      <div class="word-box">
+        <span class="count">613</span>
+        <span class="label">«сладких» снов 🌙</span>
+      </div>
+      <div class="word-box">
+        <span class="count">544</span>
+        <span class="label">«доброе» утро ☀️</span>
+      </div>
+      <div class="word-box">
+        <span class="count">412</span>
+        <span class="label">признаний «люблю» ❤️</span>
+      </div>
+      <div class="word-box">
+        <span class="count">644</span>
+        <span class="label">смеха «ахах» 😂</span>
+      </div>
+    </div>
+    <p style="font-size: 12px; margin-bottom: 0;">А ещё <b>568 раз</b> спрашивали про <b>«дома»</b> и <b>62 раза</b> про <b>«кушать»</b> 🍲</p>
+  </div>
+
+  <!-- Слайд 5 (Фото 5) -->
+  <div class="slide bg-5">
+    <span class="tag">Эмоции года</span>
+    <img src="photo5.jpg" alt="Фото 5" class="center-photo">
+    <h2>Наш топ-5 эмодзи</h2>
+    <div class="emoji-list">
+      <div class="emoji-item"><span><span class="emoji-icon">❤️</span>Сердечко</span><span>1 785</span></div>
+      <div class="emoji-item"><span><span class="emoji-icon">💋</span>Поцелуй</span><span>1 629</span></div>
+      <div class="emoji-item"><span><span class="emoji-icon">😂</span>Слёзы счастья</span><span>653</span></div>
+      <div class="emoji-item"><span><span class="emoji-icon">💞</span>Влюблённость</span><span>433</span></div>
+      <div class="emoji-item"><span><span class="emoji-icon">🥹</span>Умиление</span><span>422</span></div>
+    </div>
+  </div>
+
+  <!-- Слайд 6 (Фото 6) -->
+  <div class="slide bg-6">
+    <span class="tag">Рекорды 2026</span>
+    <img src="photo6.jpg" alt="Фото 6" class="center-photo">
+    <h2>Самые яркие всплески</h2>
+    <div class="card">
+      <p style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; opacity: 0.8;">🔥 Самый болтливый день</p>
+      <h3 style="font-size: 19px; margin-bottom: 4px;">10 января 2026</h3>
+      <p style="margin-bottom: 0; font-size: 12px;">Отправили <b>721 сообщение</b> — почти по одному каждые 2 минуты!</p>
+    </div>
+    <div class="card" style="margin-bottom: 0;">
+      <p style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; opacity: 0.8;">📜 Самое длинное сообщение</p>
+      <h3 style="font-size: 19px; margin-bottom: 4px;">4 064 символа</h3>
+      <p style="margin-bottom: 0; font-size: 12px;">Отправила <b>Яночка🥰🥰</b> 4 сентября — история про Железного Голема!</p>
+    </div>
+  </div>
+
+  <!-- Слайд 7: Ритм дня -->
+  <div class="slide bg-7">
+    <span class="tag">Наш ритм дня</span>
+    <h2>Пик общения — 20:00</h2>
+    <p>Вечером, когда все дела позади, мы не можем оторваться друг от друга: с <b>19:00 до 21:00</b> отправлено больше <b>11 200</b> сообщений!</p>
+    <div class="card">
+      <div class="chart-bars" id="hour-chart"></div>
+      <div class="chart-labels">
+        <span>00:00</span>
+        <span>06:00</span>
+        <span>12:00</span>
+        <span>18:00</span>
+        <span>23:00</span>
+      </div>
+    </div>
+    <p style="font-size: 14px;">А самый активный месяц года — <b>февраль</b> (6 740 сообщений) ❄️</p>
+  </div>
+
+  <!-- Слайд 8: Сезоны нашей любви -->
+  <div class="slide bg-9">
+    <span class="tag">Календарь 2026</span>
+    <h2>Как менялся наш год</h2>
+    <p>Зима и начало весны выдались самыми жаркими — в <b>январе, феврале и марте</b> мы отправляли больше 6 000 сообщений в месяц!</p>
+    <div class="card">
+      <div class="chart-bars" id="month-chart"></div>
+      <div class="chart-labels">
+        <span>Янв</span>
+        <span>Апр</span>
+        <span>Июл</span>
+        <span>Окт</span>
+        <span>Дек</span>
+      </div>
+    </div>
+    <p style="font-size: 13px; opacity: 0.85;">К концу года темп снова пошёл вверх: в <b>декабре</b> мы написали <b>3 761 сообщение</b> 🎄</p>
+  </div>
+
+  <!-- Слайд 9 (Фото 7) -->
+  <div class="slide bg-10">
+    <span class="tag">Фирменный стиль</span>
+    <img src="photo7.jpg" alt="Фото 7" class="center-photo">
+    <h2>Как звучит наш диалог</h2>
+    <div class="emoji-list">
+      <div class="emoji-item"><span>«это» — главный аргумент</span><span>1 340</span></div>
+      <div class="emoji-item"><span>«тебя / тебе» — друг о друге</span><span>1 932</span></div>
+      <div class="emoji-item"><span>«хорошо» — полное согласие</span><span>1 008</span></div>
+      <div class="emoji-item"><span>«давай» — генератор идей</span><span>872</span></div>
+      <div class="emoji-item"><span>«завтра» — планы на будущее</span><span>543</span></div>
+    </div>
+  </div>
+
+  <!-- Слайд 10 (Фото 8 — Финал) -->
+  <div class="slide bg-8">
+    <span class="tag">С наступающим 2027!</span>
+    <h1 style="font-size: 26px; margin-bottom: 6px;">Спасибо за этот год, любимая ❤️</h1>
+    <div class="final-photo-card">
+      <img src="photo8.jpg" alt="Наше фото">
+    </div>
+    <p style="font-size: 13px; margin-bottom: 8px;">49 510 сообщений — это только начало. Впереди у нас ещё тысячи поводов улыбнуться и сказать «люблю».</p>
+    <button class="btn-heart" id="btn-love">Люблю тебя❤️</button>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const slides = document.querySelectorAll('.slide');
+    const progressContainer = document.getElementById('progress-bars');
+    let currentSlide = 0;
+
+    slides.forEach((_, idx) => {
+      const bar = document.createElement('div');
+      bar.className = 'progress-bar' + (idx === 0 ? ' completed' : '');
+      const fill = document.createElement('div');
+      fill.className = 'progress-fill';
+      bar.appendChild(fill);
+      progressContainer.appendChild(bar);
+    });
+
+    const bars = document.querySelectorAll('.progress-bar');
+
+    function updateSlides() {
+      slides.forEach((slide, idx) => {
+        slide.classList.toggle('active', idx === currentSlide);
+        bars[idx].classList.toggle('completed', idx <= currentSlide);
+      });
+    }
+
+    function nextSlide() {
+      if (currentSlide < slides.length - 1) {
+        currentSlide++;
+        updateSlides();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateSlides();
+      }
+    }
+
+    document.getElementById('btn-next').addEventListener('click', nextSlide);
+    document.getElementById('btn-prev').addEventListener('click', prevSlide);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    let touchStartX = 0;
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+    document.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (diff < -40) nextSlide();
+      if (diff > 40) prevSlide();
+    });
+
+    const hourlyData = [
+      235, 255, 147, 56, 129, 376, 646, 838, 1574, 2168, 2321, 3042,
+      3324, 2547, 2181, 3062, 3454, 3886, 3848, 5221, 6028, 3006, 839, 327
+    ];
+    const maxVal = Math.max(...hourlyData);
+    const chartContainer = document.getElementById('hour-chart');
+
+    if (chartContainer) {
+      hourlyData.forEach((val, hour) => {
+        const col = document.createElement('div');
+        col.className = 'chart-col' + (hour === 20 ? ' peak' : '');
+        col.style.height = Math.max(8, (val / maxVal) * 100) + '%';
+        chartContainer.appendChild(col);
+      });
+    }
+
+    const monthlyData = [
+      6722, 6740, 6028, 4554, 2462, 2629,
+      2912, 3611, 3184, 3544, 3363, 3761
+];
+const maxMonth = Math.max(...monthlyData);
+const monthContainer = document.getElementById('month-chart');
+if (monthContainer) {
+monthlyData.forEach((val, idx) => {
+const col = document.createElement('div');
+col.className = 'chart-col' + (idx === 1 ? ' peak' : '');
+col.style.height = Math.max(10, (val / maxMonth) * 100) + '%';
+monthContainer.appendChild(col);
+});
+}
+const btnLove = document.getElementById('btn-love');
+if (btnLove) {
+btnLove.addEventListener('click', (e) => {
+e.stopPropagation();
+const container = document.getElementById('app');
+const emojis = ['❤️', '💋', '💞', '🥰', '✨'];
+for (let i = 0; i < 18; i++) {
+const heart = document.createElement('div');
+heart.className = 'floating-heart';
+heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+heart.style.left = (15 + Math.random() * 70) + '%';
+heart.style.bottom = (15 + Math.random() * 20) + '%';
+heart.style.animationDelay = (Math.random() * 0.4) + 's';
+container.appendChild(heart);
+setTimeout(() => heart.remove(), 2200);
+}
+});
+}
+});
+
+</script>
